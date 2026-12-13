@@ -3,7 +3,7 @@
     <div><%= invoice.number.to_s.rjust(4, "0") %></div>
     <div><%= invoice.date %></div>
     <div><%= invoice.client.name %></div>
-    <div class="align-right"><%= format_money(invoice.total, invoice.currency) %></div>
+    <div class="align-right no-wrap"><%= format_money(invoice.total, invoice.currency) %></div>
     <div>(<%= invoice.invoice_items.length %> lines)</div>
     <div>
       <% if !invoice.issued? %>

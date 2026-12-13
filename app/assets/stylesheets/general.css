@@ -83,3 +83,7 @@ h2 {
 .break-spaces {
   white-space: break-spaces;
 }
+
+.no-wrap {
+  white-space: nowrap;
+}
