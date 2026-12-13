@@ -1,9 +1,12 @@
 :root {
   --main: #402039;
-  --main-light: #EAAED9;
+  --main-light: #fd72d6;
   --main-lighter: #f8e0f1;
-  --debug: lightgrey;
+  --debug: rgb(231, 231, 231);
   --pink: #ffd1f7;
-  --green: #4eae4c;
-  --red: #dc7876;
+  --green: #95f384;
+  --green-contrast: #127a00;
+  --red: #ffcdd7;
+  --red-contrast: #f9244f;
+  --yellow: #ffff66;
 }

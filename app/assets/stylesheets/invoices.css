@@ -11,6 +11,7 @@
 
 .invoice-card a {
   padding-block: 6px;
+  color: black;
 }
 
 .invoice-card-info {
@@ -26,23 +27,23 @@
   padding: 5px 10px;
   border-radius: 20px;
   text-align: center;
-  font-size: 0.8rem;
+  font-size: 0.85rem;
   font-weight: bold;
 }
 
 .pill-paid {
-  color: rgb(1, 77, 1);
-  background-color: rgb(168, 206, 168);
+  color: var(--green-contrast);
+  background-color: var(--green);
 }
 
 .pill-due {
-  color: rgb(77, 1, 1);
-  background-color: rgb(193, 140, 140);
+  color: var(--red-contrast);
+  background-color: var(--red);
 }
 
 .pill-draft {
-  color: rgb(61, 61, 61);
-  background-color: rgb(205, 205, 205);
+  color: rgb(88, 88, 88);
+  background-color: rgb(235, 235, 235);
 }
 
 .invoice-header {

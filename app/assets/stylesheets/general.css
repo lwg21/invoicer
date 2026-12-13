@@ -7,7 +7,7 @@ a {
 }
 
 a:hover {
-  background-color: orange;
+  background-color: var(--yellow);
 }
 
 .grid-2-cols {
