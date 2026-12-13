@@ -7,14 +7,14 @@ class BankAccountsControllerTest < ActionDispatch::IntegrationTest
 
   test "adds an account" do
     assert_difference -> { companies(:one).bank_accounts.count } do
-      post company_bank_accounts_path(companies(:one)), params: { bank_account: { name: "New", iban: "DE00 4444", bic: "NEWDEXX" } }
+      post company_bank_accounts_path(companies(:one)), params: { bank_account: { name: "New", details: "Account 4444" } }
     end
     assert_redirected_to edit_company_path(companies(:one))
   end
 
   test "updates an account" do
-    patch bank_account_path(bank_accounts(:savings)), params: { bank_account: { iban: "DE00 5555" } }
-    assert_equal "DE00 5555", bank_accounts(:savings).reload.iban
+    patch bank_account_path(bank_accounts(:savings)), params: { bank_account: { details: "Account 5555" } }
+    assert_equal "Account 5555", bank_accounts(:savings).reload.details
   end
 
   test "deletes an account" do
@@ -32,6 +32,6 @@ class BankAccountsControllerTest < ActionDispatch::IntegrationTest
   test "company edit page lists accounts" do
     get edit_company_path(companies(:one))
     assert_response :success
-    assert_includes response.body, "DE00 2222"
+    assert_includes response.body, "Sort code: 12-34-56"
   end
 end

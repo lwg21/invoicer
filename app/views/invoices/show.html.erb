@@ -36,7 +36,7 @@
       <%= f.select :currency, currency_options, {}, onchange: "this.form.requestSubmit()" %>
       <%= f.label :bank_account_id, "Bank account:" %>
       <%= f.select :bank_account_id, @invoice.company.bank_accounts.map { |a| [ a.label, a.id ] },
-            { include_blank: "Choose…", selected: @invoice.company.bank_accounts.find_by(iban: @invoice.bank_account_iban)&.id },
+            { include_blank: "Choose…", selected: @invoice.company.bank_accounts.find_by(details: @invoice.bank_account_details)&.id },
             onchange: "this.form.requestSubmit()" %>
     <% end %>
   <% end %>
@@ -164,7 +164,7 @@
     <% end %>
   <% end %>
 
-  <div>IBAN: <%= @invoice.bank_account_iban %> BIC: <%= @invoice.bank_account_bic %></div>
+  <div class="break-spaces"><%= @invoice.bank_account_details %></div>
   <div>Gerichsstand: <%= @invoice.company_field(:jurisdiction) %></div>
   <div>Steuer-Nr.: <%= @invoice.company_field(:vat_number) %></div>
 <% end %>

@@ -2,19 +2,18 @@ main:
   id: 1
   company: one
   name: Main
-  iban: DE00 1111
-  bic: MAINDEXX
+  details: "IBAN: DE00 1111 BIC: MAINDEXX"
 
 savings:
   id: 2
   company: one
   name: Savings
-  iban: DE00 2222
-  bic: SAVEDEXX
+  details: |-
+    Sort code: 12-34-56
+    Account: 2222
 
 other_company:
   id: 3
   company: two
   name: Other
-  iban: FR00 3333
-  bic: OTHRFRXX
+  details: "IBAN: FR00 3333 BIC: OTHRFRXX"

@@ -20,8 +20,7 @@ class Invoice < ApplicationRecord
 
   # Copies the account's details: the invoice keeps no link to the account itself.
   def use_bank_account(account)
-    self.bank_account_iban = account.iban
-    self.bank_account_bic = account.bic
+    self.bank_account_details = account.details
   end
 
   def issue!
@@ -57,14 +56,14 @@ class Invoice < ApplicationRecord
   def payment_details_locked_once_issued
     return unless issued_in_database
 
-    %i[currency bank_account_iban bank_account_bic].each do |attribute|
+    %i[currency bank_account_details].each do |attribute|
       errors.add(attribute, "can't be changed once the invoice is issued") if will_save_change_to_attribute?(attribute)
     end
   end
 
   def copy_first_bank_account
     account = company&.bank_accounts&.first
-    use_bank_account(account) if account && bank_account_iban.blank?
+    use_bank_account(account) if account && bank_account_details.blank?
   end
 
   def add_default_mentions

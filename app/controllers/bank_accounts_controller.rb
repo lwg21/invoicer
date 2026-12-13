@@ -21,6 +21,6 @@ class BankAccountsController < ApplicationController
   end
 
   def bank_account_params
-    params.require(:bank_account).permit(:name, :iban, :bic)
+    params.require(:bank_account).permit(:name, :details)
   end
 end

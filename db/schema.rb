@@ -10,14 +10,13 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_13_171735) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_13_174611) do
   create_table "bank_accounts", force: :cascade do |t|
     t.integer "company_id", null: false
     t.string "name"
-    t.string "iban"
-    t.string "bic"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.text "details"
     t.index ["company_id"], name: "index_bank_accounts_on_company_id"
   end
 
@@ -70,11 +69,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_171735) do
     t.string "company_vat_number"
     t.string "company_phone_number"
     t.string "company_email_address"
-    t.string "bank_account_iban"
-    t.string "bank_account_bic"
     t.string "company_jurisdiction"
     t.string "company_details"
     t.string "currency", default: "EUR", null: false
+    t.text "bank_account_details"
     t.index ["client_id"], name: "index_invoices_on_client_id"
     t.index ["company_id"], name: "index_invoices_on_company_id"
   end
