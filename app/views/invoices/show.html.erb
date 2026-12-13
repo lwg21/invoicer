@@ -31,6 +31,10 @@
         <% end %>
       </div>
     </div>
+    <%= form_with model: @invoice, id: "invoice-currency-form" do |f| %>
+      <%= f.label :currency, "Currency:" %>
+      <%= f.select :currency, currency_options, {}, onchange: "this.form.requestSubmit()" %>
+    <% end %>
   <% end %>
 </div>
 
@@ -91,8 +95,8 @@
           <td><%= item.name %></td>
           <td><%= item.date %></td>
           <td class="align-right"><%= item.quantity %></td>
-          <td class="align-right"><%= number_to_currency(item.unit_price, unit: "€", format: "%n %u", separator: ",", delimiter: " ") %></td>
-          <td class="align-right"><%= number_to_currency(item.total_price, unit: "€", format: "%n %u", separator: ",", delimiter: " ") %></td>
+          <td class="align-right"><%= format_money(item.unit_price, @invoice.currency) %></td>
+          <td class="align-right"><%= format_money(item.total_price, @invoice.currency) %></td>
           <% unless @invoice.issued? %>
             <td>
               <%= link_to increment_invoice_item_path(item, direction: "minus"), data: { turbo_method: :patch } do %>
@@ -130,7 +134,7 @@
       <div>Date: <%= f.date_field :date %></div>
       <div>Amount: <%= f.number_field :quantity %></div>
       <div>Price: <%= f.number_field :unit_price, step: '0.01' %></div>
-      <div>Total: <%= number_to_currency(@invoice_item.total_price, unit: "€", format: "%n %u", separator: ",", delimiter: " ") %></div>
+      <div>Total: <%= format_money(@invoice_item.total_price, @invoice.currency) %></div>
       <% if params[:edit_item] %>
         <div><%= f.submit "Update" %> <%= link_to "Cancel edit", invoice_path(@invoice) %></div>
       <% else %>
@@ -138,7 +142,7 @@
       <% end %>
     <% end %>
   <% end %>
-  <h3 class="align-right">Rechnungsbetrag: <%= number_to_currency(@invoice.total, unit: "€", format: "%n %u", separator: ",", delimiter: " ") %></h3>
+  <h3 class="align-right">Rechnungsbetrag: <%= format_money(@invoice.total, @invoice.currency) %></h3>
 
   <% @invoice.mentions.order(position: :asc).each do |mention| %>
     <div>

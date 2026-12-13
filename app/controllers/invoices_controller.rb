@@ -16,6 +16,15 @@ class InvoicesController < ApplicationController
     @mention = Mention.new
   end
 
+  def update
+    invoice = Invoice.find(params[:id])
+    if invoice.update(params.require(:invoice).permit(:currency))
+      redirect_to invoice_path(invoice)
+    else
+      redirect_to invoice_path(invoice), alert: invoice.errors.full_messages.to_sentence
+    end
+  end
+
   def issue
     invoice = Invoice.find(params[:id])
     invoice.issue!

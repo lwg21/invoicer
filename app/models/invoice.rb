@@ -5,6 +5,10 @@ class Invoice < ApplicationRecord
   has_many :mentions, dependent: :destroy
   after_create :add_default_mentions
 
+  CURRENCIES = { eur: "EUR", usd: "USD", cad: "CAD" }.freeze
+  enum :currency, CURRENCIES, validate: true
+  validate :currency_locked_once_issued
+
   include Snapshotable
   set_snapshot_fields client: %i[details vat_number],
                       company: %i[details vat_number phone_number email_address iban bic jurisdiction]
@@ -41,6 +45,12 @@ class Invoice < ApplicationRecord
 
   def assign_date!
     self.update(date: Date.today)
+  end
+
+  def currency_locked_once_issued
+    if will_save_change_to_currency? && issued_in_database
+      errors.add(:currency, "can't be changed once the invoice is issued")
+    end
   end
 
   def add_default_mentions

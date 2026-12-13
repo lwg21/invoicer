@@ -26,7 +26,7 @@ Rails.application.routes.draw do
     member { post "invoice" }
   end
 
-  resources :invoices, only: [ :index, :show, :destroy ] do
+  resources :invoices, only: [ :index, :show, :update, :destroy ] do
     resources :invoice_items, only: [ :create ]
     resources :mentions, only: [ :create ]
     member do

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_13_162135) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_13_164641) do
   create_table "clients", force: :cascade do |t|
     t.string "details"
     t.string "vat_number"
@@ -66,6 +66,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_162135) do
     t.string "company_bic"
     t.string "company_jurisdiction"
     t.string "company_details"
+    t.string "currency", default: "EUR", null: false
     t.index ["client_id"], name: "index_invoices_on_client_id"
     t.index ["company_id"], name: "index_invoices_on_company_id"
   end
