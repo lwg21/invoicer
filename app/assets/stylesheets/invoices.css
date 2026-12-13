@@ -5,7 +5,7 @@
 .invoice-card {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: stretch;
   border-top: 1px solid rgb(219, 219, 219);
 }
 
@@ -51,4 +51,12 @@
 
 .invoice-card-actions {
   min-width: 100px;
+  display: flex;
+
+  a {
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
 }
