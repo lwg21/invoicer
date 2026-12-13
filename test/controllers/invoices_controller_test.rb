@@ -22,4 +22,21 @@ class InvoicesControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to invoice_path(invoice)
     assert invoice.reload.eur?
   end
+
+  test "selecting a bank account copies its details onto a draft" do
+    invoice = invoices(:draft)
+    patch invoice_path(invoice), params: { invoice: { bank_account_id: bank_accounts(:savings).id } }
+    assert_equal "DE00 2222", invoice.reload.bank_account_iban
+    assert_equal "SAVEDEXX", invoice.bank_account_bic
+
+    get invoice_path(invoice)
+    assert_includes response.body, "IBAN: DE00 2222"
+  end
+
+  test "cannot select another company's bank account" do
+    invoice = invoices(:draft)
+    patch invoice_path(invoice), params: { invoice: { bank_account_id: bank_accounts(:other_company).id } }
+    assert_response :not_found
+    assert_equal "DE00 1111", invoice.reload.bank_account_iban
+  end
 end

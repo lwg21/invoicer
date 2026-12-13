@@ -18,7 +18,11 @@ class InvoicesController < ApplicationController
 
   def update
     invoice = Invoice.find(params[:id])
-    if invoice.update(params.require(:invoice).permit(:currency))
+    attributes = params.require(:invoice).permit(:currency, :bank_account_id)
+    if (bank_account_id = attributes.delete(:bank_account_id)).present?
+      invoice.use_bank_account(invoice.company.bank_accounts.find(bank_account_id))
+    end
+    if invoice.update(attributes)
       redirect_to invoice_path(invoice)
     else
       redirect_to invoice_path(invoice), alert: invoice.errors.full_messages.to_sentence

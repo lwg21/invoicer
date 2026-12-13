@@ -20,6 +20,7 @@ Rails.application.routes.draw do
 
   resources :companies, only: [ :edit, :update ] do
     resources :mention_defaults, only: [ :create ]
+    resources :bank_accounts, only: [ :create ]
   end
 
   resources :clients, only: [ :index, :new, :create, :edit, :update ] do
@@ -45,4 +46,5 @@ Rails.application.routes.draw do
 
   resources :mentions, only: [ :destroy ]
   resources :mention_defaults, only: [ :update ]
+  resources :bank_accounts, only: [ :update, :destroy ]
 end

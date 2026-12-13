@@ -1,10 +1,14 @@
 draft:
   client: one
   company: one
+  bank_account_iban: DE00 1111
+  bank_account_bic: MAINDEXX
 
 issued:
   client: one
   company: one
+  bank_account_iban: DE00 1111
+  bank_account_bic: MAINDEXX
   issued: true
   number: 1
   date: 2026-01-01

@@ -7,14 +7,21 @@ class Invoice < ApplicationRecord
 
   CURRENCIES = { eur: "EUR", usd: "USD", cad: "CAD" }.freeze
   enum :currency, CURRENCIES, validate: true
-  validate :currency_locked_once_issued
+  validate :payment_details_locked_once_issued
+  before_validation :copy_first_bank_account, on: :create
 
   include Snapshotable
   set_snapshot_fields client: %i[details vat_number],
-                      company: %i[details vat_number phone_number email_address iban bic jurisdiction]
+                      company: %i[details vat_number phone_number email_address jurisdiction]
 
   def total
     self.invoice_items.sum { |item| item.total_price }
+  end
+
+  # Copies the account's details: the invoice keeps no link to the account itself.
+  def use_bank_account(account)
+    self.bank_account_iban = account.iban
+    self.bank_account_bic = account.bic
   end
 
   def issue!
@@ -47,10 +54,17 @@ class Invoice < ApplicationRecord
     self.update(date: Date.today)
   end
 
-  def currency_locked_once_issued
-    if will_save_change_to_currency? && issued_in_database
-      errors.add(:currency, "can't be changed once the invoice is issued")
+  def payment_details_locked_once_issued
+    return unless issued_in_database
+
+    %i[currency bank_account_iban bank_account_bic].each do |attribute|
+      errors.add(attribute, "can't be changed once the invoice is issued") if will_save_change_to_attribute?(attribute)
     end
+  end
+
+  def copy_first_bank_account
+    account = company&.bank_accounts&.first
+    use_bank_account(account) if account && bank_account_iban.blank?
   end
 
   def add_default_mentions

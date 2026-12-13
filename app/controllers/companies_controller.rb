@@ -6,6 +6,7 @@ class CompaniesController < ApplicationController
   def edit
     @company = Company.find(params[:id])
     @mention_default = MentionDefault.new
+    @bank_account = BankAccount.new
   end
 
   def update
@@ -30,8 +31,6 @@ class CompaniesController < ApplicationController
       :vat_number,
       :phone_number,
       :email_address,
-      :iban,
-      :bic,
       :jurisdiction
     )
   end

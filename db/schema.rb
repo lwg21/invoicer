@@ -10,7 +10,17 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_13_164641) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_13_171735) do
+  create_table "bank_accounts", force: :cascade do |t|
+    t.integer "company_id", null: false
+    t.string "name"
+    t.string "iban"
+    t.string "bic"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["company_id"], name: "index_bank_accounts_on_company_id"
+  end
+
   create_table "clients", force: :cascade do |t|
     t.string "details"
     t.string "vat_number"
@@ -26,8 +36,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_164641) do
     t.string "vat_number"
     t.string "phone_number"
     t.string "email_address"
-    t.string "iban"
-    t.string "bic"
     t.string "jurisdiction"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
@@ -62,8 +70,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_164641) do
     t.string "company_vat_number"
     t.string "company_phone_number"
     t.string "company_email_address"
-    t.string "company_iban"
-    t.string "company_bic"
+    t.string "bank_account_iban"
+    t.string "bank_account_bic"
     t.string "company_jurisdiction"
     t.string "company_details"
     t.string "currency", default: "EUR", null: false
@@ -105,6 +113,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_164641) do
     t.index ["email_address"], name: "index_users_on_email_address", unique: true
   end
 
+  add_foreign_key "bank_accounts", "companies"
   add_foreign_key "companies", "users"
   add_foreign_key "invoice_items", "invoices"
   add_foreign_key "invoices", "clients"

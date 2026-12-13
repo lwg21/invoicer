@@ -15,16 +15,29 @@
   <%= f.label :email_address %>
   <%= f.text_field :email_address %>
 
-  <%= f.label :iban, "IBAN" %>
-  <%= f.text_field :iban %>
-
-  <%= f.label :bic, "BIC" %>
-  <%= f.text_field :bic %>
-
   <%= f.label :jurisdiction, "Jurisdiction" %>
   <%= f.text_field :jurisdiction %>
 
   <%= f.submit %>
+<% end %>
+
+<h2>Bank accounts</h2>
+
+<% @company.bank_accounts.each do |bank_account| %>
+  <%= form_with model: bank_account, id: dom_id(bank_account) do |f| %>
+    <%= f.text_field :name, placeholder: "Name" %>
+    <%= f.text_field :iban, placeholder: "IBAN" %>
+    <%= f.text_field :bic, placeholder: "BIC" %>
+    <%= f.submit "Save" %>
+    <%= link_to "Delete", bank_account_path(bank_account), data: { turbo_method: :delete, turbo_confirm: "Are you sure?" } %>
+  <% end %>
+<% end %>
+
+<%= form_with model: [@company, @bank_account], id: "new_bank_account" do |f| %>
+  <%= f.text_field :name, placeholder: "Name" %>
+  <%= f.text_field :iban, placeholder: "IBAN" %>
+  <%= f.text_field :bic, placeholder: "BIC" %>
+  <%= f.submit "Add" %>
 <% end %>
 
 <h2>Edit the default mentions appearing on new invoices</h2>
