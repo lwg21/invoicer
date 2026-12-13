@@ -28,3 +28,7 @@
   align-items: center;
   gap: 5px;
 }
+
+.navbar-container.navbar-development {
+  background-color: lightgrey;
+}

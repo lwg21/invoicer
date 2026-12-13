@@ -95,7 +95,7 @@
     <tbody>
       <% @invoice.invoice_items.order(:position).each do |item| %>
         <tr class="<%= 'active-item' if item.id == params[:edit_item].to_i %>">
-          <td><%= "#{item.position}." %></td>
+          <td><%= item.position %>.</td>
           <td><%= item.name %></td>
           <td><%= item.date %></td>
           <td class="align-right"><%= item.quantity %></td>
@@ -139,11 +139,13 @@
       <div>Amount: <%= f.number_field :quantity %></div>
       <div>Price: <%= f.number_field :unit_price, step: '0.01' %></div>
       <div>Total: <%= format_money(@invoice_item.total_price, @invoice.currency) %></div>
-      <% if params[:edit_item] %>
-        <div><%= f.submit "Update" %> <%= link_to "Cancel edit", invoice_path(@invoice) %></div>
-      <% else %>
-        <div><%= f.submit "Add" %></div>
-      <% end %>
+      <div>
+        <% if params[:edit_item] %>
+          <%= f.submit "Update" %> <%= link_to "Cancel edit", invoice_path(@invoice) %>
+        <% else %>
+          <%= f.submit "Add" %>
+        <% end %>
+      </div>
     <% end %>
   <% end %>
   <h3 class="align-right">Rechnungsbetrag: <%= format_money(@invoice.total, @invoice.currency) %></h3>
@@ -169,7 +171,7 @@
   <div class="invoice-footer-section break-spaces"><%= @invoice.bank_account_details %></div>
 
   <div class="invoice-footer-section">
-    <div>Gerichsstand: <%= @invoice.company_field(:jurisdiction) %></div>
+    <div>Gerichtsstand: <%= @invoice.company_field(:jurisdiction) %></div>
     <div>Steuer-Nr.: <%= @invoice.company_field(:vat_number) %></div>
   </div>
 <% end %>
