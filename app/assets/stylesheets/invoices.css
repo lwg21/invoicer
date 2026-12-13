@@ -61,3 +61,7 @@
     justify-content: center;
   }
 }
+
+.invoice-footer-section {
+  margin-top: 24px;
+}

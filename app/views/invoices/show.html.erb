@@ -148,23 +148,28 @@
   <% end %>
   <h3 class="align-right">Rechnungsbetrag: <%= format_money(@invoice.total, @invoice.currency) %></h3>
 
-  <% @invoice.mentions.order(position: :asc).each do |mention| %>
-    <div>
-      <%= mention.text %>
-      <% unless @invoice.issued? %>
-        <%= link_to "X", mention_path(mention), data: { turbo_method: :delete, turbo_confirm: "Are you sure?" } %>
-      <% end %>
-    </div>
-  <% end %>
-
-  <% unless @invoice.issued? %>
-    <%= form_for [@invoice, @mention] do |f| %>
-      <%= f.text_area :text %>
-      <%= f.submit "Add" %>
+  <div class="invoice-footer-section">
+    <% @invoice.mentions.order(position: :asc).each do |mention| %>
+      <div>
+        <%= mention.text %>
+        <% unless @invoice.issued? %>
+          <%= link_to "X", mention_path(mention), data: { turbo_method: :delete, turbo_confirm: "Are you sure?" } %>
+        <% end %>
+      </div>
     <% end %>
-  <% end %>
 
-  <div class="break-spaces"><%= @invoice.bank_account_details %></div>
-  <div>Gerichsstand: <%= @invoice.company_field(:jurisdiction) %></div>
-  <div>Steuer-Nr.: <%= @invoice.company_field(:vat_number) %></div>
+    <% unless @invoice.issued? %>
+      <%= form_for [@invoice, @mention] do |f| %>
+        <%= f.text_area :text %>
+        <%= f.submit "Add" %>
+      <% end %>
+    <% end %>
+  </div>
+
+  <div class="invoice-footer-section break-spaces"><%= @invoice.bank_account_details %></div>
+
+  <div class="invoice-footer-section">
+    <div>Gerichsstand: <%= @invoice.company_field(:jurisdiction) %></div>
+    <div>Steuer-Nr.: <%= @invoice.company_field(:vat_number) %></div>
+  </div>
 <% end %>
